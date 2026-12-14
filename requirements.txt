@@ -3,3 +3,4 @@ anthropic>=0.40
 aiosqlite>=0.20
 python-dotenv>=1.0
 telethon>=1.36
+gspread>=6.0
