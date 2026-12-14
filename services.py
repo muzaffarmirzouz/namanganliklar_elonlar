@@ -10,6 +10,7 @@ from aiogram import Bot
 
 import db
 import publisher
+import sheets
 from config import PAYMENT_GROUP_ID, POST_SLOTS, TARIFFS
 from formatting import fmt_sum, is_job, is_nonsale
 from texts import t
@@ -74,6 +75,7 @@ async def publish_order(bot: Bot, order_id: int) -> str:
             return (f"❗️ #{order_id} to'langan, lekin kanalga joylanmadi: {escape(str(e))}\n"
                     f"Qayta urinish: /joyla {order_id}")
 
+        asyncio.create_task(sheets.log_published(order, link, await db.get_user(order["user_id"])))
         kind = "published_job" if is_job(order["data"]) else "published_service" if is_nonsale(order["data"]) else "published"
         await notify_user(bot, order["user_id"], kind, link=link)
         if pending:
